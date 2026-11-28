@@ -49,6 +49,13 @@
   .card h3{margin:6px 0 4px;font-size:24px;letter-spacing:-.01em}
   .kind{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
   .card p{color:var(--muted);font-size:15px;margin:12px 0 0;max-width:820px}
+  .pga{margin:16px 0 0;display:grid;gap:9px}
+  .pt{display:flex;gap:12px;align-items:baseline;max-width:860px}
+  .pt .k{flex:0 0 72px;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);padding-top:2px}
+  .pt .v{font-size:14.5px;color:var(--muted);line-height:1.6}
+  .pt.impact .k{color:var(--teal)}
+  .pt.impact .v{color:var(--text)}
+  @media(max-width:620px){.pt{flex-direction:column;gap:2px}.pt .k{flex-basis:auto}}
   .shot{width:100%;border-radius:12px;border:1px solid var(--panel-br);background:#fff;margin:18px 0 0;display:block}
   .metrics{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
   .metric{border:1px solid var(--panel-br);border-radius:10px;padding:8px 13px;background:var(--bg2)}
@@ -101,7 +108,12 @@
     <div class="card">
       <div class="num">01</div><div class="kind">Evaluation framework</div>
       <h3>Agent Eval Harness</h3>
-      <p>A general-purpose harness for evaluating and curating retrieval-augmented LLM agents, demonstrated on financial QA. Retrieval, pluggable agents, a deterministic judge plus optional LLM-as-judge, a question taxonomy, failure-mode analysis, and data-quality curation, packaged with tests, CI, Docker, a CLI, and a Streamlit dashboard.</p>
+      <div class="pga">
+        <div class="pt"><div class="k">Problem</div><div class="v">Teams ship LLM features with no repeatable way to tell whether the system is good enough, or quietly getting worse with each change.</div></div>
+        <div class="pt"><div class="k">Goal</div><div class="v">One trustworthy score you can run on every change, instead of a demo you eyeball.</div></div>
+        <div class="pt"><div class="k">Approach</div><div class="v">A general-purpose harness: retrieval, pluggable agents, a deterministic plus optional LLM-as-judge, a question taxonomy, failure-mode analysis, and data-quality curation, with tests, CI, Docker, a CLI, and a dashboard. An oracle agent scores 100% to prove the judge itself is sound before any real model is measured against it.</div></div>
+        <div class="pt impact"><div class="k">Impact</div><div class="v">A reusable backbone for judging whether any LLM system is fit to ship. The discipline keeps paying off long after the specific model is swapped out, and it is what the other five projects build on.</div></div>
+      </div>
       <img class="shot" src="assets/fde/01-harness.png" alt="Agent eval harness figures" />
       <div class="metrics">
         <div class="metric"><b>100%</b><span>oracle validates the harness</span></div>
@@ -115,7 +127,12 @@
     <div class="card">
       <div class="num">02</div><div class="kind">Retrieval</div>
       <h3>RAG Retrieval Lab</h3>
-      <p>Before you blame the model for a wrong RAG answer, was the right evidence even retrieved? This compares three retrievers on 300 real FinQA questions by recall@k and MRR against the gold evidence. The honest finding: TF-IDF beats BM25 on this data, a reminder to measure on your own corpus rather than trust the popular default.</p>
+      <div class="pga">
+        <div class="pt"><div class="k">Problem</div><div class="v">When a RAG answer is wrong, people blame the model, but often the right evidence was never retrieved. Retrieval is the ceiling on the whole system: text that never reaches the model's context cannot be reasoned over.</div></div>
+        <div class="pt"><div class="k">Goal</div><div class="v">Measure retrieval directly, on your own data, so you fix the right thing.</div></div>
+        <div class="pt"><div class="k">Approach</div><div class="v">Compare three retrievers on 300 real FinQA questions by recall@k and MRR against the gold evidence.</div></div>
+        <div class="pt impact"><div class="k">Impact</div><div class="v">TF-IDF beats the popular BM25 default here by about 15 points of recall, a ceiling no model tuning could recover. The lasting lesson outlives the number: measure retrieval on your own corpus every time, rather than trusting a default.</div></div>
+      </div>
       <img class="shot" src="assets/fde/02-recall.png" alt="Retrieval recall@k curves" />
       <div class="metrics">
         <div class="metric"><b>0.75</b><span>best recall@5</span></div>
@@ -129,7 +146,12 @@
     <div class="card">
       <div class="num">03</div><div class="kind">Agents</div>
       <h3>Tool-Using Agent with an Observable Trace</h3>
-      <p>A production agent is a loop, not a prompt. This builds a ReAct-style agent with a retriever tool and a calculator tool, and logs every thought, tool call, and observation. The trace is what lets you debug an agent in production: it shows exactly where the agent goes right (995 = 339,235 - 338,240) and where it goes wrong.</p>
+      <div class="pga">
+        <div class="pt"><div class="k">Problem</div><div class="v">A production agent is a loop, not a prompt, and when it fails in the wild you do not get a debugger, you get a log. Most agent demos ship with nothing to inspect.</div></div>
+        <div class="pt"><div class="k">Goal</div><div class="v">Make every agent decision auditable so a failure can be localized, not guessed at.</div></div>
+        <div class="pt"><div class="k">Approach</div><div class="v">A ReAct-style agent with a retriever tool and a calculator tool that logs every thought, tool call, and observation. The trace shows the right path (995 = 339,235 - 338,240) and the wrong ones.</div></div>
+        <div class="pt impact"><div class="k">Impact</div><div class="v">Turns an agent failure into a five-minute diagnosis, bad retrieval, wrong tool, or bad arithmetic, instead of a guess. Observability is what keeps an agent maintainable for years, not just impressive for a demo.</div></div>
+      </div>
       <img class="shot" src="assets/fde/03-agent.png" alt="Agent analysis figures" />
       <div class="metrics">
         <div class="metric"><b>2 tools</b><span>retriever + calculator</span></div>
@@ -143,7 +165,12 @@
     <div class="card">
       <div class="num">04</div><div class="kind">Evaluation and CI</div>
       <h3>LLM Eval and Regression Suite</h3>
-      <p>A single overall accuracy number hides regressions. This runs several systems over the same benchmark, scores them by question type, and applies a regression gate you can put in CI. In the run below it catches a change that kept overall accuracy high but quietly broke subtraction (1.00 to 0.10) and another that lost table aggregations entirely.</p>
+      <div class="pga">
+        <div class="pt"><div class="k">Problem</div><div class="v">A single overall accuracy number hides regressions, and that is how teams ship them. A prompt change barely moves the headline while quietly breaking one capability and getting luckier on another.</div></div>
+        <div class="pt"><div class="k">Goal</div><div class="v">Catch a broken capability before it merges, automatically.</div></div>
+        <div class="pt"><div class="k">Approach</div><div class="v">Score several systems by question type over one benchmark, and apply a regression gate you can drop into CI.</div></div>
+        <div class="pt impact"><div class="k">Impact</div><div class="v">Catches a change that kept overall accuracy high but broke subtraction (1.00 to 0.10), and blocks a merge a headline number would have passed. Over a system's life, this is what lets a team keep changing prompts and models without slowly eroding quality.</div></div>
+      </div>
       <img class="shot" src="assets/fde/04-heatmap.png" alt="System vs question-type accuracy heatmap" />
       <div class="metrics">
         <div class="metric"><b>FAIL</b><span>gate catches the regression</span></div>
@@ -157,7 +184,12 @@
     <div class="card">
       <div class="num">05</div><div class="kind">Data intelligence</div>
       <h3>Data Quality and Taxonomy Studio</h3>
-      <p>Training and evaluation data is only as good as its weakest items. This profiles a dataset three ways: a taxonomy of what is in it, quality checks that flag suspect items, and duplicate detection. On 300 FinQA items it flags 9% (mostly answers that disagree with their own executed program) and finds 18 near-duplicate questions, then exports the flagged items for human review in Argilla.</p>
+      <div class="pga">
+        <div class="pt"><div class="k">Problem</div><div class="v">Every model and every eval is only as good as the data under it, and a test set you never profiled is one you do not really understand.</div></div>
+        <div class="pt"><div class="k">Goal</div><div class="v">Find the corrupt and duplicated items before they poison the metrics.</div></div>
+        <div class="pt"><div class="k">Approach</div><div class="v">Profile a dataset three ways, a taxonomy of what is in it, quality checks, and near-duplicate detection, then export flagged items for human review in Argilla.</div></div>
+        <div class="pt impact"><div class="k">Impact</div><div class="v">Flags 9% of 300 FinQA items (answers that disagree with their own executed program, which would score a correct system as wrong) and 18 near-duplicate pairs. Clean, understood data is the quiet foundation every downstream result depends on.</div></div>
+      </div>
       <img class="shot" src="assets/fde/05-quality.png" alt="Data quality profile figures" />
       <div class="metrics">
         <div class="metric"><b>9%</b><span>items flagged</span></div>
@@ -171,7 +203,12 @@
     <div class="card">
       <div class="num">06</div><div class="kind">Domain transfer</div>
       <h3>The Harness on Healthcare</h3>
-      <p>The finance projects all run on FinQA. This one plugs a medical-QA dataset (PubMedQA) into the same pipeline, changing only the judge from numeric to classification. It also shows honest evaluation under class imbalance: a 59% baseline looks fine until the confusion matrix reveals it never predicts "maybe" and misses two-thirds of "no". The same engineering serves both of my focus domains, finance and healthcare.</p>
+      <div class="pga">
+        <div class="pt"><div class="k">Problem</div><div class="v">Evaluation tooling that only works in one domain is throwaway, and a healthy-looking accuracy number can hide a failure exactly where the stakes are highest.</div></div>
+        <div class="pt"><div class="k">Goal</div><div class="v">Prove the discipline is domain-agnostic, and keep it honest where a wrong answer has real consequences.</div></div>
+        <div class="pt"><div class="k">Approach</div><div class="v">Plug a medical-QA dataset (PubMedQA) into the same pipeline, changing only the judge from numeric to classification.</div></div>
+        <div class="pt impact"><div class="k">Impact</div><div class="v">Moves the whole toolkit from finance to healthcare for the cost of one adapter, and the confusion matrix exposes a 59% baseline that never predicts "maybe" and misses two-thirds of "no". In a clinical setting that is the gap between a number that reassures and one that tells the truth.</div></div>
+      </div>
       <img class="shot" src="assets/fde/06-healthcare.png" alt="Healthcare domain transfer figures" />
       <div class="metrics">
         <div class="metric"><b>finance + health</b><span>one framework</span></div>
