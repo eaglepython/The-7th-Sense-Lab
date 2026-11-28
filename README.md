@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="Joseph Bidias — Quantitative Research and AI Governance" width="100%" />
+<img src="assets/banner.png" alt="Joseph Bidias, Quantitative Research and AI Governance" width="100%" />
 
 <br/>
 
@@ -19,9 +19,22 @@ Quantitative risk, econometrics, and AI governance. Rigorous methods, honest rep
 
 ---
 
-## Flagships — working software
+## Flagships, working software
 
 Not demos. Real systems you can clone, run, and read.
+
+### FDE AI Engineering Portfolio
+*The engineering behind reliable LLM agents*
+
+Six projects on what it takes to make an LLM's answer reliable enough to deploy, and to prove it: an evaluation harness with a pluggable judge (tests, CI, Docker, a CLI, and a dashboard), a retrieval lab, an observable tool-using agent, a CI regression gate, a data-quality studio, and a healthcare domain transfer. Built on real public data (FinQA, PubMedQA), every result runs offline and reproducibly, with honest baselines reported as such. Covers finance and healthcare, my two focus domains.
+
+![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![RAG](https://img.shields.io/badge/-RAG_&_retrieval-1A5276?style=flat-square)
+![LLM eval](https://img.shields.io/badge/-LLM--as--judge-566573?style=flat-square)
+![pytest](https://img.shields.io/badge/-pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
+![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+
+[**All six projects**](https://the7thsenselab.vercel.app/fde.html) · [**Code**](https://github.com/eaglepython/fde-ai-portfolio)
 
 <table>
 <tr>
