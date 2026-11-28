@@ -111,16 +111,16 @@
       <div class="pga">
         <div class="pt"><div class="k">Problem</div><div class="v">Teams ship LLM features with no repeatable way to tell whether the system is good enough, or quietly getting worse with each change.</div></div>
         <div class="pt"><div class="k">Goal</div><div class="v">One trustworthy score you can run on every change, instead of a demo you eyeball.</div></div>
-        <div class="pt"><div class="k">Approach</div><div class="v">A general-purpose harness: retrieval, pluggable agents, a deterministic plus optional LLM-as-judge, a question taxonomy, failure-mode analysis, and data-quality curation, with tests, CI, Docker, a CLI, and a dashboard. An oracle agent scores 100% to prove the judge itself is sound before any real model is measured against it.</div></div>
+        <div class="pt"><div class="k">Approach</div><div class="v">A general-purpose harness: retrieval, pluggable agents, a deterministic plus optional LLM-as-judge, a question taxonomy, failure-mode analysis, and data-quality curation, with tests, CI, Docker, a CLI, and a dashboard. An oracle agent scores 100% to prove the judge itself is sound before any real model is measured against it. The same run path plugs into a real model through OpenAI, Anthropic, or any OpenAI-compatible server running locally on your own GPU, and that end-to-end path is covered by a test.</div></div>
         <div class="pt impact"><div class="k">Impact</div><div class="v">A reusable backbone for judging whether any LLM system is fit to ship. The discipline keeps paying off long after the specific model is swapped out, and it is what the other five projects build on.</div></div>
       </div>
       <img class="shot" src="assets/fde/01-harness.png" alt="Agent eval harness figures" />
       <div class="metrics">
         <div class="metric"><b>100%</b><span>oracle validates the harness</span></div>
         <div class="metric"><b>77%</b><span>retrieval recall@5</span></div>
-        <div class="metric"><b>8 tests</b><span>CI, Docker, dashboard</span></div>
+        <div class="metric"><b>9 tests</b><span>CI, Docker, dashboard</span></div>
       </div>
-      <div class="chips"><span class="chip">Python</span><span class="chip">RAG</span><span class="chip">LLM-as-judge</span><span class="chip">Argilla export</span></div>
+      <div class="chips"><span class="chip">Python</span><span class="chip">RAG</span><span class="chip">LLM-as-judge</span><span class="chip">OpenAI / Anthropic / local</span><span class="chip">Argilla export</span></div>
       <div class="links"><a href="https://github.com/eaglepython/fde-ai-portfolio/tree/main/01-agent-eval-harness">Code -&gt;</a></div>
     </div>
 
