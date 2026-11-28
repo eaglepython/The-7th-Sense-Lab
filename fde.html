@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Joseph Bidias — FDE AI Engineering</title>
+<meta name="description" content="Forward-deployed AI engineering portfolio: evaluation, retrieval, agents, regression gating, and data quality, shown across finance and healthcare." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070A10; --bg2:#0C111A; --panel:rgba(255,255,255,.028); --panel-br:rgba(255,255,255,.08);
+    --text:#EAEFF7; --muted:#9BA8BF; --dim:#6B778C;
+    --blue:#5DA9E9; --teal:#3ED0A3; --violet:#B589E6; --amber:#F4B942;
+    --grad:linear-gradient(110deg,#5DA9E9 0%,#3ED0A3 48%,#B589E6 100%);
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65;
+    overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  h1,h2,h3,.dname{font-family:"Space Grotesk","Inter",sans-serif}
+  .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .mono{font-family:var(--mono)}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,10,16,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--panel-br)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:15px 24px}
+  nav .brand{font-family:"Space Grotesk";font-weight:700;letter-spacing:.02em;font-size:16px}
+  nav .menu{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+  nav .menu a{transition:.2s} nav .menu a:hover{color:var(--text)}
+  @media(max-width:760px){nav .menu{display:none}}
+
+  header.top{padding:140px 0 10px}
+  .lab{font-family:var(--mono);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin:0 0 14px;display:flex;align-items:center;gap:12px}
+  .lab::before{content:"";width:28px;height:1px;background:var(--blue)}
+  .dname{font-size:clamp(38px,6.4vw,72px);line-height:1.02;font-weight:700;letter-spacing:-.03em;margin:0}
+  .lede{max-width:720px;font-size:clamp(16px,2vw,20px);color:var(--muted);margin:20px 0 0}
+
+  .skills{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+  .skill{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--panel-br);border-radius:8px;padding:6px 11px}
+
+  section{position:relative;padding:48px 0 0}
+  .num{font-family:var(--mono);color:var(--teal);font-size:13px;letter-spacing:.1em}
+  .card{border:1px solid var(--panel-br);background:var(--panel);border-radius:18px;padding:28px;margin-top:22px}
+  .card h3{margin:6px 0 4px;font-size:24px;letter-spacing:-.01em}
+  .kind{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .card p{color:var(--muted);font-size:15px;margin:12px 0 0;max-width:820px}
+  .shot{width:100%;border-radius:12px;border:1px solid var(--panel-br);background:#fff;margin:18px 0 0;display:block}
+  .metrics{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+  .metric{border:1px solid var(--panel-br);border-radius:10px;padding:8px 13px;background:var(--bg2)}
+  .metric b{font-family:"Space Grotesk";font-size:18px;color:var(--teal);display:block}
+  .metric span{font-size:12px;color:var(--dim)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0}
+  .chip{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--panel-br);border-radius:7px;padding:4px 9px}
+  .links{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0 0}
+  .links a{font-weight:600;font-size:13.5px;color:var(--blue);transition:.2s} .links a:hover{color:var(--teal)}
+
+  .note{border:1px solid var(--panel-br);background:var(--bg2);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:14px;margin:34px 0 0}
+  footer{padding:70px 0;text-align:center;border-top:1px solid rgba(255,255,255,.05);margin-top:56px}
+  footer .big{font-family:"Space Grotesk";font-size:clamp(26px,4vw,40px);font-weight:700;letter-spacing:-.02em;margin:0 0 14px}
+  footer p{color:var(--muted);max-width:640px;margin:0 auto 18px} footer a{color:var(--blue)}
+  footer .fnote{color:var(--dim);font-size:12.5px;margin-top:26px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand grad" href="index.html">The 7th Sense Lab</a>
+    <div class="menu">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="#projects">FDE Projects</a>
+    </div>
+  </div>
+</nav>
+
+<header class="top">
+  <div class="wrap">
+    <div class="lab">Forward-Deployed AI Engineering</div>
+    <h1 class="dname">The engineering behind <span class="grad">reliable LLM agents.</span></h1>
+    <p class="lede">Anyone can get an LLM to answer in a demo. The forward-deployed job is making that answer reliable enough to put in front of a partner, and proving it. These six projects are each one piece of that: evaluation, retrieval you can measure, agents you can observe, a gate that stops regressions, and data you have actually profiled. All built on real public data, all runnable with no API key.</p>
+    <div class="skills">
+      <span class="skill">RAG and retrieval eval</span>
+      <span class="skill">Agentic systems and tracing</span>
+      <span class="skill">LLM-as-judge and regression gating</span>
+      <span class="skill">Data curation and taxonomy</span>
+      <span class="skill">Tests, CI, Docker, dashboard</span>
+      <span class="skill">Finance and healthcare</span>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+
+    <div class="card">
+      <div class="num">01</div><div class="kind">Evaluation framework</div>
+      <h3>Agent Eval Harness</h3>
+      <p>A general-purpose harness for evaluating and curating retrieval-augmented LLM agents, demonstrated on financial QA. Retrieval, pluggable agents, a deterministic judge plus optional LLM-as-judge, a question taxonomy, failure-mode analysis, and data-quality curation, packaged with tests, CI, Docker, a CLI, and a Streamlit dashboard.</p>
+      <img class="shot" src="assets/fde/01-harness.png" alt="Agent eval harness figures" />
+      <div class="metrics">
+        <div class="metric"><b>100%</b><span>oracle validates the harness</span></div>
+        <div class="metric"><b>77%</b><span>retrieval recall@5</span></div>
+        <div class="metric"><b>8 tests</b><span>CI, Docker, dashboard</span></div>
+      </div>
+      <div class="chips"><span class="chip">Python</span><span class="chip">RAG</span><span class="chip">LLM-as-judge</span><span class="chip">Argilla export</span></div>
+      <div class="links"><a href="https://github.com/eaglepython/fde-ai-portfolio/tree/main/01-agent-eval-harness">Code -&gt;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="num">02</div><div class="kind">Retrieval</div>
+      <h3>RAG Retrieval Lab</h3>
+      <p>Before you blame the model for a wrong RAG answer, was the right evidence even retrieved? This compares three retrievers on 300 real FinQA questions by recall@k and MRR against the gold evidence. The honest finding: TF-IDF beats BM25 on this data, a reminder to measure on your own corpus rather than trust the popular default.</p>
+      <img class="shot" src="assets/fde/02-recall.png" alt="Retrieval recall@k curves" />
+      <div class="metrics">
+        <div class="metric"><b>0.75</b><span>best recall@5</span></div>
+        <div class="metric"><b>3</b><span>retrievers compared</span></div>
+        <div class="metric"><b>n=300</b><span>real questions</span></div>
+      </div>
+      <div class="chips"><span class="chip">TF-IDF</span><span class="chip">BM25</span><span class="chip">recall@k</span><span class="chip">MRR</span></div>
+      <div class="links"><a href="https://github.com/eaglepython/fde-ai-portfolio/tree/main/02-rag-retrieval-lab">Code -&gt;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="num">03</div><div class="kind">Agents</div>
+      <h3>Tool-Using Agent with an Observable Trace</h3>
+      <p>A production agent is a loop, not a prompt. This builds a ReAct-style agent with a retriever tool and a calculator tool, and logs every thought, tool call, and observation. The trace is what lets you debug an agent in production: it shows exactly where the agent goes right (995 = 339,235 - 338,240) and where it goes wrong.</p>
+      <img class="shot" src="assets/fde/03-agent.png" alt="Agent analysis figures" />
+      <div class="metrics">
+        <div class="metric"><b>2 tools</b><span>retriever + calculator</span></div>
+        <div class="metric"><b>full trace</b><span>auditable steps</span></div>
+        <div class="metric"><b>n=298</b><span>real questions</span></div>
+      </div>
+      <div class="chips"><span class="chip">ReAct</span><span class="chip">tool use</span><span class="chip">observability</span></div>
+      <div class="links"><a href="https://github.com/eaglepython/fde-ai-portfolio/tree/main/03-tool-using-agent">Code -&gt;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="num">04</div><div class="kind">Evaluation and CI</div>
+      <h3>LLM Eval and Regression Suite</h3>
+      <p>A single overall accuracy number hides regressions. This runs several systems over the same benchmark, scores them by question type, and applies a regression gate you can put in CI. In the run below it catches a change that kept overall accuracy high but quietly broke subtraction (1.00 to 0.10) and another that lost table aggregations entirely.</p>
+      <img class="shot" src="assets/fde/04-heatmap.png" alt="System vs question-type accuracy heatmap" />
+      <div class="metrics">
+        <div class="metric"><b>FAIL</b><span>gate catches the regression</span></div>
+        <div class="metric"><b>by slice</b><span>per-category accuracy</span></div>
+        <div class="metric"><b>CI-ready</b><span>blocks a bad merge</span></div>
+      </div>
+      <div class="chips"><span class="chip">eval harness</span><span class="chip">regression gate</span><span class="chip">heatmap</span></div>
+      <div class="links"><a href="https://github.com/eaglepython/fde-ai-portfolio/tree/main/04-llm-eval-regression">Code -&gt;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="num">05</div><div class="kind">Data intelligence</div>
+      <h3>Data Quality and Taxonomy Studio</h3>
+      <p>Training and evaluation data is only as good as its weakest items. This profiles a dataset three ways: a taxonomy of what is in it, quality checks that flag suspect items, and duplicate detection. On 300 FinQA items it flags 9% (mostly answers that disagree with their own executed program) and finds 18 near-duplicate questions, then exports the flagged items for human review in Argilla.</p>
+      <img class="shot" src="assets/fde/05-quality.png" alt="Data quality profile figures" />
+      <div class="metrics">
+        <div class="metric"><b>9%</b><span>items flagged</span></div>
+        <div class="metric"><b>18</b><span>near-duplicate pairs</span></div>
+        <div class="metric"><b>5 checks</b><span>+ labeling export</span></div>
+      </div>
+      <div class="chips"><span class="chip">taxonomy</span><span class="chip">quality checks</span><span class="chip">dedup</span><span class="chip">human-in-the-loop</span></div>
+      <div class="links"><a href="https://github.com/eaglepython/fde-ai-portfolio/tree/main/05-data-quality-studio">Code -&gt;</a></div>
+    </div>
+
+    <div class="card">
+      <div class="num">06</div><div class="kind">Domain transfer</div>
+      <h3>The Harness on Healthcare</h3>
+      <p>The finance projects all run on FinQA. This one plugs a medical-QA dataset (PubMedQA) into the same pipeline, changing only the judge from numeric to classification. It also shows honest evaluation under class imbalance: a 59% baseline looks fine until the confusion matrix reveals it never predicts "maybe" and misses two-thirds of "no". The same engineering serves both of my focus domains, finance and healthcare.</p>
+      <img class="shot" src="assets/fde/06-healthcare.png" alt="Healthcare domain transfer figures" />
+      <div class="metrics">
+        <div class="metric"><b>finance + health</b><span>one framework</span></div>
+        <div class="metric"><b>n=600</b><span>PubMedQA items</span></div>
+        <div class="metric"><b>honest</b><span>imbalance exposed</span></div>
+      </div>
+      <div class="chips"><span class="chip">PubMedQA</span><span class="chip">classification judge</span><span class="chip">confusion matrix</span></div>
+      <div class="links"><a href="https://github.com/eaglepython/fde-ai-portfolio/tree/main/06-healthcare-domain-transfer">Code -&gt;</a></div>
+    </div>
+
+    <div class="note">Every result on this page runs offline on real public data (FinQA, PubMedQA), with no API key. The heuristic baselines are intentionally simple and reported as such; the value is the evaluation, gating, and curation machinery around them, which is what tells you whether a real model is ready to ship. A companion notebook walks through all six builds with rationale and understanding checks.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big grad">Built to be run, not just read.</div>
+    <p>Forward-deployed AI engineering, with an emphasis on evaluation, reliability, and honest reporting.</p>
+    <p><a href="index.html">Back to the hub</a> &nbsp;·&nbsp; <a href="https://github.com/eaglepython/fde-ai-portfolio">Portfolio repo</a> &nbsp;·&nbsp; <a href="https://github.com/eaglepython">github.com/eaglepython</a></p>
+    <div class="fnote">Released under the MIT License. Research and engineering projects; not investment or medical advice.</div>
+  </div>
+</footer>
+
+</body>
+</html>
