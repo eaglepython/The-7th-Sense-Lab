@@ -130,16 +130,16 @@
       <div class="pga">
         <div class="pt"><div class="k">Problem</div><div class="v">When a RAG answer is wrong, people blame the model, but often the right evidence was never retrieved. Retrieval is the ceiling on the whole system: text that never reaches the model's context cannot be reasoned over.</div></div>
         <div class="pt"><div class="k">Goal</div><div class="v">Measure retrieval directly, on your own data, so you fix the right thing.</div></div>
-        <div class="pt"><div class="k">Approach</div><div class="v">Compare three retrievers on 300 real FinQA questions by recall@k and MRR against the gold evidence.</div></div>
-        <div class="pt impact"><div class="k">Impact</div><div class="v">TF-IDF beats the popular BM25 default here by about 15 points of recall, a ceiling no model tuning could recover. The lasting lesson outlives the number: measure retrieval on your own corpus every time, rather than trusting a default.</div></div>
+        <div class="pt"><div class="k">Approach</div><div class="v">Compare four retrievers on 300 real FinQA questions by recall@k and MRR against the gold evidence: sparse TF-IDF (word and character), BM25, and a dense vector retriever (LSA embeddings with cosine nearest-neighbor).</div></div>
+        <div class="pt impact"><div class="k">Impact</div><div class="v">TF-IDF beats the popular BM25 default here by about 15 points of recall. Less expected, the dense vector retriever ties the best sparse one rather than beating it, because this corpus rewards matching exact figures and tickers. The lasting lesson: measure retrieval on your own corpus, and let the data, not the trend, decide whether you need embeddings.</div></div>
       </div>
       <img class="shot" src="assets/fde/02-recall.png" alt="Retrieval recall@k curves" />
       <div class="metrics">
         <div class="metric"><b>0.75</b><span>best recall@5</span></div>
-        <div class="metric"><b>3</b><span>retrievers compared</span></div>
+        <div class="metric"><b>4</b><span>retrievers compared</span></div>
         <div class="metric"><b>n=300</b><span>real questions</span></div>
       </div>
-      <div class="chips"><span class="chip">TF-IDF</span><span class="chip">BM25</span><span class="chip">recall@k</span><span class="chip">MRR</span></div>
+      <div class="chips"><span class="chip">TF-IDF</span><span class="chip">BM25</span><span class="chip">dense / LSA vectors</span><span class="chip">recall@k</span><span class="chip">MRR</span></div>
       <div class="links"><a href="https://github.com/eaglepython/fde-ai-portfolio/tree/main/02-rag-retrieval-lab">Code -&gt;</a></div>
     </div>
 
