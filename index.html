@@ -169,7 +169,7 @@
     <h1 class="dname"><span class="grad">Joseph Bidias</span></h1>
     <div class="role mono"><span id="tw"></span><span class="cur">.</span></div>
     <p class="lede">I build and study systems where a wrong answer reaches a real person.</p>
-    <p class="sub">Quantitative risk, econometrics, and AI governance. Rigorous methods, honest reporting, and results you can reproduce.</p>
+    <p class="sub">Forward-deployed AI engineering, quantitative risk, and AI governance. Rigorous methods, honest reporting, and results you can reproduce.</p>
     <div class="cta">
       <a class="btn primary" href="#work">Explore the work</a>
       <a class="btn ghost" href="https://github.com/eaglepython">GitHub</a>
@@ -198,6 +198,17 @@
     <h2 class="htitle rv">Built end to end, with tests and docs.</h2>
     <p class="hsub rv">Not demos. Real systems you can clone, run, and read.</p>
     <div class="flag stagger">
+      <div class="fcard">
+        <span class="tag flag">Flagship</span>
+        <h3>FDE AI Engineering Portfolio</h3>
+        <div class="it">The engineering behind reliable LLM agents</div>
+        <p>Six projects on what it takes to make an LLM's answer reliable enough to put in front of a partner, and to prove it: an evaluation harness with tests, CI, Docker, a CLI, and a dashboard; a retrieval lab; an observable tool-using agent; a CI regression gate; a data-quality studio; and a healthcare domain transfer. Built on real public data (FinQA, PubMedQA), every result runs offline and reproducibly, with honest baselines reported as such. The work finance and healthcare forward-deployed teams actually do.</p>
+        <div class="chips"><span class="chip">RAG &amp; retrieval eval</span><span class="chip">LLM-as-judge</span><span class="chip">Agents &amp; tracing</span><span class="chip">Regression gating</span><span class="chip">Data curation</span><span class="chip">Tests / CI / Docker</span></div>
+        <div class="links">
+          <a href="fde.html">See all six projects <span class="ar">-&gt;</span></a>
+          <a href="https://github.com/eaglepython/fde-ai-portfolio">Code <span class="ar">-&gt;</span></a>
+        </div>
+      </div>
       <div class="fcard">
         <span class="tag flag">Flagship</span>
         <h3>QuantRisk</h3>
@@ -358,7 +369,7 @@
   document.querySelectorAll('[data-count]').forEach(function(el){counted.observe(el);});
 
   // typewriter roles
-  var roles=["Quantitative Researcher","AI Governance Specialist","Risk Engineer","Econometrics & ML"];
+  var roles=["Forward-Deployed AI Engineer","Quantitative Researcher","AI Governance Specialist","LLM Evaluation & Reliability"];
   var tw=document.getElementById('tw'), ri=0, ci=0, del=false;
   function type(){
     var w=roles[ri];
