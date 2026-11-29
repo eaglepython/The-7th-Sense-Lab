@@ -48,7 +48,26 @@
     background:radial-gradient(900px 520px at 50% 8%,rgba(93,169,233,.10),transparent 60%),
                radial-gradient(700px 500px at 85% 80%,rgba(181,137,230,.10),transparent 60%),
                linear-gradient(180deg,transparent 60%,var(--bg) 100%)}
-  .hero .wrap{position:relative;z-index:2;width:100%;padding-top:90px;padding-bottom:60px}
+  .hero .wrap{position:relative;z-index:2;width:100%;padding-top:90px;padding-bottom:60px;
+    display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center}
+  .heroR{display:flex;justify-content:center}
+  .console{width:100%;max-width:440px;border:1px solid var(--panel-br);border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:15px 15px 13px;
+    box-shadow:0 30px 80px -42px rgba(0,0,0,.85)}
+  .con-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+  .con-title{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .con-live{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);display:inline-flex;align-items:center;gap:6px}
+  .live-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:lp 1.9s infinite}
+  @keyframes lp{0%{box-shadow:0 0 0 0 rgba(62,208,163,.5)}70%{box-shadow:0 0 0 8px rgba(62,208,163,0)}100%{box-shadow:0 0 0 0 rgba(62,208,163,0)}}
+  #hcube{width:100%;height:228px;display:block}
+  .con-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+  .cm{border:1px solid var(--panel-br);border-radius:11px;padding:9px 12px;background:rgba(10,14,22,.5)}
+  .cm b{display:block;font-family:var(--mono);font-size:20px;font-weight:600;color:var(--teal);line-height:1.15}
+  .cm span{font-size:11px;color:var(--muted)}
+  .con-foot{margin-top:10px;font-size:10px;letter-spacing:.02em;color:#6B778C;text-align:center}
+  @media(max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:28px}.heroR{order:2}.console{max-width:430px;margin:0 auto}}
+  @media(max-width:760px){.heroR{display:none}}
   .avail{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;color:var(--muted);
     border:1px solid var(--panel-br);background:var(--panel);border-radius:999px;padding:7px 14px;margin-bottom:26px}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(62,208,163,.6);animation:pulse 2.4s infinite}
@@ -165,13 +184,31 @@
 <header class="hero">
   <canvas id="net"></canvas>
   <div class="wrap">
-    <h1 class="dname"><span class="grad">Joseph Bidias</span></h1>
-    <div class="role mono"><span id="tw"></span><span class="cur">.</span></div>
-    <p class="lede">I build and study systems where a wrong answer reaches a real person.</p>
-    <p class="sub">Forward-deployed AI engineering, quantitative risk, and AI governance. Rigorous methods, honest reporting, and results you can reproduce.</p>
-    <div class="cta">
-      <a class="btn primary" href="#work">Explore the work</a>
-      <a class="btn ghost" href="https://github.com/eaglepython">GitHub</a>
+    <div class="heroL">
+      <h1 class="dname"><span class="grad">Joseph Bidias</span></h1>
+      <div class="role mono"><span id="tw"></span><span class="cur">.</span></div>
+      <p class="lede">I build and study systems where a wrong answer reaches a real person.</p>
+      <p class="sub">Forward-deployed AI engineering, quantitative risk, and AI governance. Rigorous methods, honest reporting, and results you can reproduce.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">Explore the work</a>
+        <a class="btn ghost" href="https://github.com/eaglepython">GitHub</a>
+      </div>
+    </div>
+    <div class="heroR" aria-hidden="true">
+      <div class="console" id="console">
+        <div class="con-top">
+          <span class="con-title">Systems view</span>
+          <span class="con-live"><span class="live-dot"></span>live</span>
+        </div>
+        <canvas id="hcube"></canvas>
+        <div class="con-metrics">
+          <div class="cm"><b data-to="100" data-suf="%">0</b><span>judge validated</span></div>
+          <div class="cm"><b data-to="0.75" data-dec="2">0</b><span>retrieval recall@5</span></div>
+          <div class="cm"><b data-to="9" data-suf=" / 9">0</b><span>tests passing</span></div>
+          <div class="cm"><b data-to="6">0</b><span>FDE projects</span></div>
+        </div>
+        <div class="con-foot">real numbers, from the FDE AI engineering portfolio</div>
+      </div>
     </div>
   </div>
   <div class="scroll"><span>Scroll</span><span class="ln"></span></div>
@@ -433,6 +470,53 @@
     },{passive:true});
     window.addEventListener('mouseleave',function(){mouse.active=false;},{passive:true});
   }
+})();
+
+// --- console: rotating 4D hypercube (tesseract) that reacts to the cursor ---
+(function(){
+  var c=document.getElementById('hcube'); if(!c) return;
+  var g=c.getContext('2d'), DPR=Math.min(window.devicePixelRatio||1,2), CW,CH;
+  function rs(){CW=c.clientWidth;CH=c.clientHeight;c.width=CW*DPR;c.height=CH*DPR;g.setTransform(DPR,0,0,DPR,0,0);}
+  rs(); window.addEventListener('resize',rs);
+  var V=[],i,j; for(i=0;i<16;i++)V.push([(i&1?1:-1),(i&2?1:-1),(i&4?1:-1),(i&8?1:-1)]);
+  var E=[]; for(i=0;i<16;i++)for(j=i+1;j<16;j++){var x=i^j; if((x&(x-1))===0)E.push([i,j]);}
+  var mx=0,my=0,tmx=0,tmy=0, host=c.parentNode;
+  host.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();tmx=((e.clientX-r.left)/r.width-.5)*1.5;tmy=((e.clientY-r.top)/r.height-.5)*1.5;},{passive:true});
+  host.addEventListener('mouseleave',function(){tmx=0;tmy=0;},{passive:true});
+  var t=0, reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rot(p,aw,yz,xy){var x=p[0],y=p[1],z=p[2],w=p[3],c1,s1,n1,n2;
+    c1=Math.cos(aw);s1=Math.sin(aw);n1=x*c1-w*s1;n2=x*s1+w*c1;x=n1;w=n2;
+    c1=Math.cos(yz);s1=Math.sin(yz);n1=y*c1-z*s1;n2=y*s1+z*c1;y=n1;z=n2;
+    c1=Math.cos(xy);s1=Math.sin(xy);n1=x*c1-y*s1;n2=x*s1+y*c1;x=n1;y=n2;
+    return [x,y,z,w];}
+  function draw(){
+    g.clearRect(0,0,CW,CH);
+    mx+=(tmx-mx)*0.06; my+=(tmy-my)*0.06; t+=0.0055;
+    var aw=t*0.9+mx, yz=t*0.62+my, xy=t*0.33, cx=CW/2, cy=CH/2, MUL=Math.min(CW,CH)*1.38, P=[];
+    for(var n=0;n<16;n++){var q=rot(V[n],aw,yz,xy);
+      var w4=1/(2.7-q[3]), x3=q[0]*w4, y3=q[1]*w4, z3=q[2]*w4, z2=1/(3.0-z3);
+      P.push([cx+x3*z2*MUL, cy+y3*z2*MUL, z3]);}
+    for(var e=0;e<E.length;e++){var a=P[E[e][0]], b=P[E[e][1]], dep=(a[2]+b[2])/2;
+      g.strokeStyle='rgba('+(dep>0?'62,208,163':'93,169,233')+','+(0.16+0.5*(dep+0.6)).toFixed(3)+')';
+      g.lineWidth=dep>0?1.4:1; g.beginPath(); g.moveTo(a[0],a[1]); g.lineTo(b[0],b[1]); g.stroke();}
+    for(var v=0;v<16;v++){var pp=P[v];
+      g.fillStyle='rgba(181,137,230,'+(0.45+0.4*(pp[2]+0.6)).toFixed(3)+')';
+      g.beginPath(); g.arc(pp[0],pp[1],1.3+1.5*(pp[2]+0.6),0,6.3); g.fill();}
+    if(!reduced) requestAnimationFrame(draw);
+  }
+  if(reduced){draw();} else {requestAnimationFrame(draw);}
+})();
+
+// --- console: count up the real metrics once ---
+(function(){
+  var els=document.querySelectorAll('.cm b'); if(!els.length) return;
+  function run(){els.forEach(function(el){
+    var to=parseFloat(el.getAttribute('data-to')), dec=parseInt(el.getAttribute('data-dec')||'0',10),
+        suf=el.getAttribute('data-suf')||'', t0=null, dur=1200;
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3),val=to*e;
+      el.textContent=(dec?val.toFixed(dec):Math.round(val))+suf; if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);});}
+  setTimeout(run,400);
 })();
 </script>
 </body>
