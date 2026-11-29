@@ -77,6 +77,36 @@
   .con-dots i.flag{background:rgba(62,208,163,.4)}
   .con-dots i.on{background:var(--muted);width:17px;border-radius:4px}
   .con-dots i.on.flag{background:var(--teal)}
+  /* reliability pipeline + career timeline */
+  .lab2{font-family:var(--mono);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin:0 0 10px;display:flex;align-items:center;gap:12px}
+  .lab2::before{content:"";width:26px;height:1px;background:var(--blue)}
+  .pipe-wrap{margin-top:66px}
+  .pipe-sub{color:var(--muted);max-width:720px;margin:0 0 26px;font-size:15px}
+  .pipe{display:flex;overflow-x:auto;padding-bottom:6px}
+  .pstage{flex:1 1 0;min-width:118px;position:relative;text-align:center;cursor:pointer;padding:0 6px}
+  .pstage:not(:last-child)::after{content:"";position:absolute;top:21px;left:50%;width:100%;height:2px;background:linear-gradient(90deg,rgba(93,169,233,.45),rgba(62,208,163,.45));z-index:0}
+  .pnode{position:relative;z-index:1;width:44px;height:44px;margin:0 auto;border-radius:12px;border:1px solid var(--panel-br);background:#0C111A;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;color:var(--muted);transition:.25s}
+  .pstage.on .pnode,.pstage:hover .pnode{border-color:var(--teal);color:var(--teal);box-shadow:0 0 0 4px rgba(62,208,163,.12)}
+  .pstage .pt{margin-top:10px;font-size:13px;font-weight:600;color:var(--text);transition:.25s}
+  .pstage.on .pt{color:var(--teal)}
+  .pipe-detail{margin-top:22px;border:1px solid var(--panel-br);border-radius:14px;background:rgba(255,255,255,.02);padding:19px 22px;min-height:98px}
+  .pd-t{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+  .pipe-detail p{color:var(--muted);margin:0;font-size:15px;max-width:780px}
+  .pipe-detail a{color:var(--blue);font-size:13.5px;font-weight:600;display:inline-block;margin-top:12px}
+  .pipe-detail a:hover{color:var(--teal)}
+  .tl-wrap{margin-top:48px}
+  .tl{display:flex;overflow-x:auto;padding:6px 0;position:relative}
+  .tl::before{content:"";position:absolute;left:4%;right:4%;top:34px;height:2px;background:linear-gradient(90deg,rgba(93,169,233,.35),rgba(181,137,230,.35))}
+  .tstop{flex:1 1 0;min-width:138px;text-align:center;cursor:pointer;position:relative;padding:0 8px}
+  .ty{font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:8px}
+  .tdot{width:13px;height:13px;border-radius:50%;margin:0 auto;background:#0C111A;border:2px solid var(--muted);position:relative;z-index:1;transition:.25s}
+  .tstop.on .tdot,.tstop:hover .tdot{border-color:var(--teal);background:var(--teal);box-shadow:0 0 0 5px rgba(62,208,163,.14)}
+  .torg{margin-top:10px;font-size:13px;font-weight:600;color:var(--text);transition:.2s}
+  .tstop.on .torg{color:var(--teal)}
+  .tl-detail{margin-top:10px;border:1px solid var(--panel-br);border-radius:14px;background:rgba(255,255,255,.02);padding:17px 22px;min-height:68px}
+  .td-r{font-size:15px;color:var(--text);font-weight:600}
+  .td-d{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:760px}
+  @media(max-width:720px){.pstage{min-width:112px}.pstage .pt{font-size:12px}.tstop{min-width:128px}}
   @media(max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:28px}.heroR{order:2}.console{max-width:430px;margin:0 auto}}
   @media(max-width:760px){.heroR{display:none}}
   .avail{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;color:var(--muted);
@@ -235,6 +265,11 @@
       <div class="stat"><div class="n grad">MScFE</div><div class="l">Financial Engineering, WorldQuant University</div></div>
       <div class="stat"><div class="n grad">Cited</div><div class="l">governance research referenced in U.S. Congressional oversight hearings</div></div>
     </div>
+    <div class="tl-wrap rv">
+      <div class="lab2">Ten years, five places</div>
+      <div class="tl" id="tl"></div>
+      <div class="tl-detail" id="tlDetail"></div>
+    </div>
   </div>
 </section>
 
@@ -301,6 +336,12 @@
         <h3>Reproducible</h3>
         <p>Tests, documentation, and code someone else can run. If it cannot be rerun, it is an anecdote, not a result.</p>
       </div>
+    </div>
+    <div class="pipe-wrap rv">
+      <div class="lab2">The pipeline behind a reliable answer</div>
+      <p class="pipe-sub">A wrong answer reaching a real person is a process failure, not a model failure. Each stage below is a place to catch it, and each maps to a project you can clone and run. Hover or tap a stage.</p>
+      <div class="pipe" id="pipe"></div>
+      <div class="pipe-detail" id="pipeDetail"></div>
     </div>
   </div>
 </section>
@@ -565,6 +606,50 @@
   }
   function start(delay){ if(reduced)return; clearInterval(timer); timer=setInterval(function(){go(idx+1);}, delay||3900); }
   render(0); start(3900);
+})();
+
+// --- approach: reliability pipeline (hover a stage) ---
+(function(){
+  var host=document.getElementById('pipe'), det=document.getElementById('pipeDetail'); if(!host) return;
+  var R="https://github.com/eaglepython/fde-ai-portfolio/tree/main/";
+  var S=[
+    {k:"01",t:"Data",d:"Profile the dataset before trusting it: a taxonomy of what is in it, quality checks that flag suspect items, and near-duplicate detection.",p:"Data Quality Studio",u:R+"05-data-quality-studio"},
+    {k:"02",t:"Retrieval",d:"Measure whether the right evidence is even retrieved, by recall@k and MRR against gold evidence. Retrieval is the ceiling on every answer.",p:"RAG Retrieval Lab",u:R+"02-rag-retrieval-lab"},
+    {k:"03",t:"Agent",d:"Run the system as an observable loop and log every thought, tool call, and observation, so a wrong answer can be traced to the step that broke.",p:"Tool-Using Agent",u:R+"03-tool-using-agent"},
+    {k:"04",t:"Judge",d:"Score answers with a judge you validated first. An oracle agent scores 100 percent before any real model is measured against it.",p:"Agent Eval Harness",u:R+"01-agent-eval-harness"},
+    {k:"05",t:"Gate",d:"Block regressions in CI. Score by question type and fail the build when a change quietly breaks one capability, even if the overall number holds.",p:"LLM Eval and Regression",u:R+"04-llm-eval-regression"},
+    {k:"06",t:"Ship",d:"Only what survives every stage reaches a real person. The same apparatus transfers to a new domain by swapping one adapter and the judge.",p:"Healthcare transfer",u:R+"06-healthcare-domain-transfer"}
+  ];
+  function show(i){
+    det.innerHTML='<div class="pd-t">'+S[i].t+'</div><p>'+S[i].d+'</p><a href="'+S[i].u+'">'+S[i].p+' -&gt;</a>';
+    Array.prototype.forEach.call(host.children,function(el,j){el.className='pstage'+(j===i?' on':'');});
+  }
+  S.forEach(function(s,i){var d=document.createElement('div');d.className='pstage';
+    d.innerHTML='<div class="pnode">'+s.k+'</div><div class="pt">'+s.t+'</div>';
+    d.addEventListener('mouseenter',function(){show(i);}); d.addEventListener('click',function(){show(i);});
+    host.appendChild(d);});
+  show(0);
+})();
+
+// --- about: career timeline (hover a stop) ---
+(function(){
+  var host=document.getElementById('tl'), det=document.getElementById('tlDetail'); if(!host) return;
+  var T=[
+    {y:"2013-2016",o:"Apple",r:"Data Scientist",d:"Built data models and analyses that supported product and customer-experience decisions."},
+    {y:"2017-2020",o:"University of Florida",r:"Biomedical AI Researcher",d:"Data pipelines and algorithm work for faculty-led studies in networked, intelligent systems, and co-authored research."},
+    {y:"2020-2022",o:"Texas DSHS",r:"Senior Health Data Scientist",d:"Defined health data architecture for Dallas County and built an automated quality and bias-detection framework."},
+    {y:"2022-2025",o:"Verizon",r:"Data Scientist",d:"Reinforcement-learning and gradient-boosted routing for 5G, behavior models on SageMaker, and a move to containers on EKS."},
+    {y:"2025-now",o:"Bidias Capital and County of Marin",r:"Consultant and AI Governance Architect",d:"Forward-deployed AI: in-tenant Microsoft 365 pilots, the county's first AI provisioning playbook, and the open-source FDE portfolio."}
+  ];
+  function show(i){
+    det.innerHTML='<div class="td-r">'+T[i].r+' &middot; '+T[i].o+'</div><div class="td-d">'+T[i].d+'</div>';
+    Array.prototype.forEach.call(host.children,function(el,j){el.className='tstop'+(j===i?' on':'');});
+  }
+  T.forEach(function(s,i){var d=document.createElement('div');d.className='tstop';
+    d.innerHTML='<div class="ty">'+s.y+'</div><div class="tdot"></div><div class="torg">'+s.o+'</div>';
+    d.addEventListener('mouseenter',function(){show(i);}); d.addEventListener('click',function(){show(i);});
+    host.appendChild(d);});
+  show(T.length-1);
 })();
 </script>
 </body>
