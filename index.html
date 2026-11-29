@@ -61,11 +61,22 @@
   .live-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:lp 1.9s infinite}
   @keyframes lp{0%{box-shadow:0 0 0 0 rgba(62,208,163,.5)}70%{box-shadow:0 0 0 8px rgba(62,208,163,0)}100%{box-shadow:0 0 0 0 rgba(62,208,163,0)}}
   #hcube{width:100%;height:228px;display:block}
-  .con-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+  .con-sys{display:flex;align-items:center;gap:9px;margin-top:9px;min-height:21px}
+  .sys-name{font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;color:var(--text);transition:color .3s}
+  .sys-name.flag{color:var(--teal)}
+  .sys-tag{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#07110d;background:var(--teal);border-radius:5px;padding:2px 7px;font-weight:700}
+  .sys-tag.hide{display:none}
+  .con-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px;transition:opacity .26s}
+  .con-metrics.fade{opacity:0}
   .cm{border:1px solid var(--panel-br);border-radius:11px;padding:9px 12px;background:rgba(10,14,22,.5)}
-  .cm b{display:block;font-family:var(--mono);font-size:20px;font-weight:600;color:var(--teal);line-height:1.15}
+  .cm b{display:block;font-family:var(--mono);font-size:20px;font-weight:600;color:var(--teal);line-height:1.15;white-space:nowrap}
+  .cm b.txt{font-size:13.5px;letter-spacing:0}
   .cm span{font-size:11px;color:var(--muted)}
-  .con-foot{margin-top:10px;font-size:10px;letter-spacing:.02em;color:#6B778C;text-align:center}
+  .con-dots{display:flex;gap:7px;justify-content:center;margin-top:13px}
+  .con-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.16);cursor:pointer;transition:.25s}
+  .con-dots i.flag{background:rgba(62,208,163,.4)}
+  .con-dots i.on{background:var(--muted);width:17px;border-radius:4px}
+  .con-dots i.on.flag{background:var(--teal)}
   @media(max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:28px}.heroR{order:2}.console{max-width:430px;margin:0 auto}}
   @media(max-width:760px){.heroR{display:none}}
   .avail{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;color:var(--muted);
@@ -201,13 +212,12 @@
           <span class="con-live"><span class="live-dot"></span>live</span>
         </div>
         <canvas id="hcube"></canvas>
-        <div class="con-metrics">
-          <div class="cm"><b data-to="100" data-suf="%">0</b><span>judge validated</span></div>
-          <div class="cm"><b data-to="0.75" data-dec="2">0</b><span>retrieval recall@5</span></div>
-          <div class="cm"><b data-to="9" data-suf=" / 9">0</b><span>tests passing</span></div>
-          <div class="cm"><b data-to="6">0</b><span>FDE projects</span></div>
+        <div class="con-sys">
+          <span class="sys-name" id="sysName">FDE AI Engineering</span>
+          <span class="sys-tag" id="sysTag">flagship</span>
         </div>
-        <div class="con-foot">real numbers, from the FDE AI engineering portfolio</div>
+        <div class="con-metrics" id="conMetrics"></div>
+        <div class="con-dots" id="conDots"></div>
       </div>
     </div>
   </div>
@@ -507,16 +517,52 @@
   if(reduced){draw();} else {requestAnimationFrame(draw);}
 })();
 
-// --- console: count up the real metrics once ---
+// --- console: cycle through the systems portfolio; FDE is flagged ---
 (function(){
-  var els=document.querySelectorAll('.cm b'); if(!els.length) return;
-  function run(){els.forEach(function(el){
-    var to=parseFloat(el.getAttribute('data-to')), dec=parseInt(el.getAttribute('data-dec')||'0',10),
-        suf=el.getAttribute('data-suf')||'', t0=null, dur=1200;
-    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3),val=to*e;
-      el.textContent=(dec?val.toFixed(dec):Math.round(val))+suf; if(p<1)requestAnimationFrame(step);}
-    requestAnimationFrame(step);});}
-  setTimeout(run,400);
+  var box=document.getElementById('conMetrics'); if(!box) return;
+  var nameEl=document.getElementById('sysName'), tagEl=document.getElementById('sysTag'), dotsEl=document.getElementById('conDots');
+  var SYS=[
+    {name:"FDE AI Engineering", flag:true, items:[["100%","judge validated"],["0.75","retrieval recall@5"],["9 / 9","tests passing"],["6","runnable projects"]]},
+    {name:"Machine Learning", items:[["16","ML / GenAI apps"],["PyTorch","scikit-learn"],["RAG","agents, eval"],["open","model weights"]]},
+    {name:"Senior Data Scientist", items:[["10+ yrs","in industry"],["Apple","Verizon, HHS"],["SageMaker","EKS, AWS"],["health +","telecom data"]]},
+    {name:"Quant Research / Architect", items:[["Heston","option pricing"],["ensemble","alpha signals"],["regime","detection (HMM)"],["panel","econometrics"]]},
+    {name:"Financial Engineering", items:[["MScFE","WorldQuant 2026"],["VaR + ES","QuantRisk platform"],["fixed income","+ credit PD"],["regime-aware","strategies"]]},
+    {name:"AI Governance", items:[["2","M365 AI pilots"],["1st","county AI policy"],["cited","in Congress"],["CRAIL","+ AI2030 fellow"]]},
+    {name:"Integrative Medicine / Clinical", items:[["NREMT","certified EMT"],["PhD","candidate, 2027"],["biomedical","engineering B.S."],["clinical +","AI research"]]}
+  ];
+  var idx=0, timer=null, reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  SYS.forEach(function(s,i){var d=document.createElement('i'); d.addEventListener('click',function(){go(i,true);}); dotsEl.appendChild(d);});
+  function numAnim(el,raw){
+    var m=/^([\d.]+)(%?)$/.exec(raw);
+    if(!m){el.className='txt'; el.textContent=raw; return;}
+    var to=parseFloat(m[1]), suf=m[2], dec=(m[1].indexOf('.')>=0)?2:0, t0=null, dur=850;
+    if(reduced){el.textContent=(dec?to.toFixed(dec):to)+suf; return;}
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3),v=to*e;
+      el.textContent=(dec?v.toFixed(dec):Math.round(v))+suf; if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  }
+  function dots(i){Array.prototype.forEach.call(dotsEl.children,function(d,di){
+    d.className=(SYS[di].flag?'flag':'')+(di===i?' on':'');});}
+  function render(i){
+    var s=SYS[i];
+    nameEl.textContent=s.name; nameEl.className='sys-name'+(s.flag?' flag':'');
+    tagEl.className='sys-tag'+(s.flag?'':' hide');
+    box.innerHTML='';
+    s.items.forEach(function(it){
+      var cm=document.createElement('div'); cm.className='cm';
+      var b=document.createElement('b'), sp=document.createElement('span'); sp.textContent=it[1];
+      cm.appendChild(b); cm.appendChild(sp); box.appendChild(cm); numAnim(b,it[0]);
+    });
+    dots(i);
+  }
+  function go(i,manual){
+    idx=(i+SYS.length)%SYS.length;
+    box.classList.add('fade');
+    setTimeout(function(){render(idx); box.classList.remove('fade');},250);
+    if(manual){clearInterval(timer); start(6500);}
+  }
+  function start(delay){ if(reduced)return; clearInterval(timer); timer=setInterval(function(){go(idx+1);}, delay||3900); }
+  render(0); start(3900);
 })();
 </script>
 </body>
