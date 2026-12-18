@@ -9,6 +9,7 @@
 
 ![AI2030](https://img.shields.io/badge/AI2030-Global_Fellow-7D3C98?style=flat-square)
 ![MScFE](https://img.shields.io/badge/MScFE-WorldQuant-1A3A5C?style=flat-square)
+![PhD](https://img.shields.io/badge/PhD-Integrative_Medicine-512E5F?style=flat-square)
 ![Citation](https://img.shields.io/badge/Research-cited_in_U.S._Congressional_oversight-0E6B5E?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-2E7D32?style=flat-square)
 
